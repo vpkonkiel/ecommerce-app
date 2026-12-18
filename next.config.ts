@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
+module.exports = {
+  images: {
+    remotePatterns: [new URL('https://ecommerce-app-client-bucket.s3.us-east-2.amazonaws.com/**')],
+  },
+}
+
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
