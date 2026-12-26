@@ -1,12 +1,14 @@
 import ProductList from "@/components/ProductList";
 import Image from "next/image";
+import { getSignedCloudFrontUrl } from "@/lib/cloudfront-signer";
 
 const NickelodeonUniversePage = () => {
+    const imageUrl = getSignedCloudFrontUrl("nu-hero.png");
     return (
         <div className="" >
             <div className="relative aspect-[3/1] mb-12" >
                 <Image 
-                    src="https://ecommerce-app-client-bucket.s3.us-east-2.amazonaws.com/nu-hero.png" 
+                    src={imageUrl} 
                     alt= "Nickelodeon Universe Image"
                     fill
                 />
